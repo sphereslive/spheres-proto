@@ -2616,7 +2616,7 @@ html body .add-btn-container .add-btn,html body .add-btn-container .sfi{translat
 
 /* ПК: більші іконки і назва у віджеті */
 
-@media (min-width:701px){
+@media (min-width:700.02px){
 
  html body .sfw-i svg{width:14px!important;height:14px!important}
 
@@ -2684,7 +2684,7 @@ html,body{-webkit-tap-highlight-color:transparent}
 
 
 
-@media (max-width:1180px) and (min-width:761px){
+@media (max-width:1180px) and (min-width:760.02px){
 
  body{padding:0}
 
@@ -3086,7 +3086,7 @@ body.sf2-on .results-sub{display:none}
 
 /* ---- сторінка 2: вибір у лівій колонці, без шапки й футера ---- */
 
-@media (min-width:761px){body.sf2-on .sf2-hdr{display:none!important}}   /* стара шапка - лише на телефоні */
+@media (min-width:760.02px){body.sf2-on .sf2-hdr{display:none!important}}   /* стара шапка - лише на телефоні */
 
 body.v2-res .app-footer{display:none!important}                         /* футера на сторінці 2 немає */
 
@@ -3596,7 +3596,7 @@ body.v2-res .app-header .search-container{visibility:hidden}
 
 /* fix17: ПК - без білої смуги під панеллю і стрічкою (був padding-bottom 28px) */
 
-@media (min-width:761px){
+@media (min-width:760.02px){
 
   html body .sf2 .sf2-body.sf2-feedw{ padding-bottom:0 !important; }
 
@@ -3754,7 +3754,7 @@ html.sf2-lock,html.sf2-lock body{overflow:hidden}
 
 /* ПК: під зоною «Показати все» - замість старої смужки 4px лише м'яка тінь на всю ширину.
    top:-1px - заходить на 1px під низ зони тим самим кольором, щоб закрити світлий шов між ними */
-@media (min-width:761px){
+@media (min-width:760.02px){
  .sf2 .sf2-body::before{top:-1px!important;bottom:auto!important;height:8px!important;
   background:none!important;box-shadow:none!important;
   border-image:linear-gradient(#bcc2cb 0 1px,rgba(15,23,42,.12) 1px,rgba(15,23,42,0)) fill 0//0 100vmax}
@@ -3960,7 +3960,7 @@ html body .sf2 .sf2-fp .sf2-np .sf2-pcols,
 html body .sf2 .sf2-fp .sf2-np .sf2-tcols.one .sf2-tcol{columns:auto!important;column-rule:none!important}
 /* кнопка «Ще N →» - праворуч; «← Згорнути список» (на всю ширину) - теж праворуч */
 html body .sf2 .sf2-fp>.sf2-np>.sf2-nall{position:relative!important;bottom:auto!important;margin:4px 10px 6px auto!important}
-@media (min-width:761px){html body:not(.v2-mob) .sf2 .sf2-wrap>.sf2-np>.sf2-nall{margin-left:auto!important;margin-right:24px!important}}
+@media (min-width:760.02px){html body:not(.v2-mob) .sf2 .sf2-wrap>.sf2-np>.sf2-nall{margin-left:auto!important;margin-right:24px!important}}
 
 /* «N результатів» - зверху зліва над стрічкою (раніше ховали fix2/fix22) */
 html body .sf2 .sf2-fhd .sf2-cnt{display:block!important;font-size:14px;font-weight:700;color:#111}
@@ -3979,7 +3979,7 @@ html body .sf2 .sf2-list.sf2-anim>:nth-child(n+9){animation-delay:.32s}
 @media (prefers-reduced-motion:reduce){html body .sf2 .sf2-list.sf2-anim>*{animation:none!important}}
 
 /* fix26: ПК - колонка (клас sf2-col26 ставить скрипт fix26-col) гортається цілком, без вкладених прокруток */
-@media (min-width:761px){
+@media (min-width:760.02px){
 html body .sf2 .sf2-col26{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;min-height:0!important}
 html body .sf2 .sf2-col26>*{flex-shrink:0!important}
 html body .sf2 .sf2-col26 .sf2-fp{flex:none!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
@@ -3997,7 +3997,7 @@ html body .sf2 .sf2-np>.sf2-npb:not(.cut)+.sf2-nall::before{background:none!impo
 html body .sf2 .sf2-np>.sf2-npb:not(.cut){border-bottom:1px solid #c3c9d2!important;box-shadow:0 5px 6px -5px rgba(15,23,42,.22)!important}
 
 /* ==== fix46: початок ==== */
-@media (min-width:761px){
+@media (min-width:760.02px){
 /* ПК: лінія між колонкою «Звужувач + Фільтри» і стрічкою - 4px (була 2px) */
 html body:not(.v2-mob) .sf2 .sf2-fp.sf2-fx.sf2-fx2{border-right-width:4px!important}
 /* ПК: висота згорнутого звужувача - під екран (рахує fit46 у page2.js), мінімум 340px */
@@ -8312,7 +8312,7 @@ function sync(){
 
    var to=Math.max(0,l-(bar.clientWidth-act.offsetWidth)/2);
 
-   if(bar.scrollTo)bar.scrollTo({left:to,behavior:'smooth'});else bar.scrollLeft=to}}
+   slideBar(act)}}
 
  lastAct=key;
 
@@ -8330,77 +8330,113 @@ bar.addEventListener('click',function(e){var b=e.target.closest('[data-mcol]');i
 
 
 
-/* ---- свайп по білій області ---- */
-
+/* ---- свайп по білій області (423) ---- */
+/* рухається лише вміст панелі: сама панель, рамка й смуга вкладок стоять на місці */
 var TH=0.25,      /* яку частку ширини треба провести, щоб перемкнути */
-
-    K=0.4,        /* наскільки вміст іде за пальцем (спротив) */
-
     KEDGE=0.15,   /* спротив на першій/останній колонці */
-
-    sw=null;
+    IN_MS=240,BAR_MS=300,
+    sw=null,swRaf=0,swDone=null,barRaf=0;
 
 function curCol(){return SF.view()==='column'?S.focus:S.mcol}
-
 function curEl(){var v=SF.view();
-
  if(v==='table')return q('.main-content > .column.v2-cur');
+ if(v==='column')return q('.main-content .v2-colv');
+ return null}
 
- if(v==='column')return q('.main-content .v2-colv');return null}
+/* лише суто горизонтальні смуги: прокрутка вбік є, а вертикальної немає */
+function hscroll(el,stop){
+ for(;el&&el!==stop;el=el.parentElement){
+  if(el.scrollWidth>el.clientWidth+2){
+   var cs=getComputedStyle(el),ox=cs.overflowX,oy=cs.overflowY;
+   if((ox==='auto'||ox==='scroll')&&oy!=='auto'&&oy!=='scroll')return true}}
+ return false}
 
-/* лише суто горизонтальні смуги (карусель тощо): прокрутка вбік є, а вертикальної немає */
+function go(col){
+ var v=SF.view();S.mcol=col;if(v==='column')S.focus=col;
+ SF.render();
+ var e=v==='table'?q('.main-content > .column[data-col="'+col+'"] .col-body'):curEl();
+ if(e)e.scrollTop=0}
 
-function hscroll(el,stop){for(;el&&el!==stop;el=el.parentElement){
+function swPut(x){MC.setAttribute('data-sw','');MC.style.setProperty('--swx',x+'px')}
+function swClear(){MC.removeAttribute('data-sw');MC.style.removeProperty('--swx')}
+function easeOut(k){return 1-Math.pow(1-k,3)}
+function linear(k){return k}
 
- if(el.scrollWidth>el.clientWidth+2){var cs=getComputedStyle(el),ox=cs.overflowX,oy=cs.overflowY;
+function swRun(from,to,ms,ease,done){
+ var t0=null;
+ swPut(from);swDone=done;
+ function step(now){
+  if(t0===null)t0=now;
+  var k=Math.min(1,(now-t0)/ms);
+  swPut(from+(to-from)*ease(k));
+  if(k<1){swRaf=requestAnimationFrame(step);return}
+  swDone=null;done()}
+ swRaf=requestAnimationFrame(step)}
 
-  if((ox==='auto'||ox==='scroll')&&oy!=='auto'&&oy!=='scroll')return true}}return false}
+/* новий дотик під час руху: одразу завершити попередній перехід */
+function swFinish(){
+ while(swDone){cancelAnimationFrame(swRaf);var f=swDone;swDone=null;f()}}
 
-function go(col){var v=SF.view();S.mcol=col;if(v==='column')S.focus=col;SF.render();
-
- if(v==='table'){var bd=q('.main-content > .column[data-col="'+col+'"] .col-body');if(bd)bd.scrollTop=0}}
-
-function release(el){if(!el)return;el.style.transition='transform .2s ease-out';el.style.transform='';
-
- setTimeout(function(){el.style.transition=''},220)}
+/* плавно показати активну вкладку; зупинка збігається з точкою прилипання смуги */
+function barStop(){cancelAnimationFrame(barRaf);bar.style.scrollSnapType=''}
+function slideBar(act){
+ var cw=bar.clientWidth,max=Math.max(0,bar.scrollWidth-cw),
+     l=act.offsetLeft,r=l+act.offsetWidth,
+     mid=l-(cw-act.offsetWidth)/2,best=null;
+ qa('button',bar).forEach(function(b){
+  var p=Math.max(0,Math.min(max,b.offsetLeft-2));
+  if(l>=p&&r<=p+cw&&(best===null||Math.abs(p-mid)<Math.abs(best-mid)))best=p});
+ if(best===null)best=Math.max(0,Math.min(max,l-2));
+ barStop();
+ var from=bar.scrollLeft,t0=null;
+ bar.style.scrollSnapType='none';
+ function step(now){
+  if(t0===null)t0=now;
+  var k=Math.min(1,(now-t0)/BAR_MS);
+  bar.scrollLeft=from+(best-from)*easeOut(k);
+  if(k<1)barRaf=requestAnimationFrame(step);else barStop()}
+ barRaf=requestAnimationFrame(step)}
+bar.addEventListener('touchstart',barStop,{passive:true});
+bar.addEventListener('wheel',barStop,{passive:true});
 
 if(MC){
-
- MC.addEventListener('touchstart',function(e){sw=null;
-
+ MC.addEventListener('touchstart',function(e){
+  if(sw&&sw.lock===1)swClear();
+  sw=null;swFinish();
   if(!MQ.matches||e.touches.length!==1||SF.view()==='feed'||ab.classList.contains('results-open'))return;
+  if(!curEl()||hscroll(e.target,MC))return;
+  var p=e.touches[0];
+  sw={x:p.clientX,y:p.clientY,lock:0,dx:0,pos:0,w:MC.clientWidth||1}},{passive:true});
 
-  if(hscroll(e.target,MC))return;
-
-  var t=e.touches[0];sw={x:t.clientX,y:t.clientY,lock:0,dx:0,el:curEl(),w:MC.clientWidth||1}},{passive:true});
-
- MC.addEventListener('touchmove',function(e){if(!sw)return;var t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
-
-  if(!sw.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;sw.lock=Math.abs(dx)>Math.abs(dy)*1.5?1:-1}
-
+ MC.addEventListener('touchmove',function(e){
+  if(!sw)return;
+  var p=e.touches[0],dx=p.clientX-sw.x,dy=p.clientY-sw.y;
+  if(!sw.lock){
+   if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+   sw.lock=Math.abs(dx)>Math.abs(dy)*1.5?1:-1}
   if(sw.lock<0)return;
+  if(e.cancelable)e.preventDefault();
+  sw.dx=dx;
+  var i=COLS.indexOf(curCol()),edge=(dx>0&&i<=0)||(dx<0&&i>=COLS.length-1),
+      x=Math.abs(dx)<10?0:dx-(dx>0?10:-10);
+  sw.pos=edge?x*KEDGE:x;
+  swPut(sw.pos)},{passive:false});
 
-  e.preventDefault();sw.dx=dx;
-
-  var i=COLS.indexOf(curCol()),edge=(dx>0&&i<=0)||(dx<0&&i>=COLS.length-1);
-
-  if(sw.el){sw.el.style.transition='none';sw.el.style.transform='translateX('+(dx*(edge?KEDGE:K))+'px)'}},{passive:false});
-
- function end(){if(!sw)return;var s=sw;sw=null;release(s.el);
-
-  if(s.lock!==1||Math.abs(s.dx)<s.w*TH)return;
-
-  var i=COLS.indexOf(curCol()),j=i+(s.dx<0?1:-1);
-
-  if(i<0||j<0||j>=COLS.length)return;go(COLS[j])}
-
- MC.addEventListener('touchend',end);
-
- MC.addEventListener('touchcancel',end);
-
+ var swEnd=function(cancel){
+  if(!sw)return;
+  var s=sw;sw=null;
+  if(s.lock!==1)return;
+  var v=SF.view(),from=curCol(),i=COLS.indexOf(from),dir=s.dx<0?1:-1,j=i+dir;
+  if(cancel||Math.abs(s.dx)<s.w*TH||i<0||j<0||j>=COLS.length){
+   swRun(s.pos,0,200,easeOut,swClear);return}
+  var left=Math.max(0,1-Math.abs(s.pos)/s.w);
+  swRun(s.pos,-dir*s.w,Math.max(60,140*left),linear,function(){
+   if(SF.view()!==v||curCol()!==from){swClear();return}
+   go(COLS[j]);
+   swRun(dir*s.w,0,IN_MS,easeOut,swClear)})};
+ MC.addEventListener('touchend',function(){swEnd(false)});
+ MC.addEventListener('touchcancel',function(){swEnd(true)});
 }
-
-
 
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sf2-tree h4'))document.body.classList.toggle('v2-treeopen')});
 
@@ -9637,7 +9673,7 @@ soon();
 
 var L='#2b2b2b',css=document.createElement('style');css.textContent=
 
- '@media (min-width:761px){'+
+ '@media (min-width:760.02px){'+
 
  '.sf2 .sf2-npb.cut::after,.sf2-npb.cut::after{display:none!important}'+
 
@@ -9711,7 +9747,7 @@ soon();
 
 var css=document.createElement('style');css.textContent=
 
- '@media (min-width:761px){.sf2-fpt{display:flex!important;align-items:center}'+
+ '@media (min-width:760.02px){.sf2-fpt{display:flex!important;align-items:center}'+
 
  '.sf2-fpc{margin-left:auto!important;padding-left:8px;font-size:12px!important;font-weight:600!important;'+
 
@@ -9767,7 +9803,7 @@ soon();
 
 var D='#3a4150',css=document.createElement('style');css.textContent=
 
- '@media (min-width:761px){'+
+ '@media (min-width:760.02px){'+
 
  '.sf2-hb{background:'+D+'!important;border-image:linear-gradient('+D+' 0 0) fill 0//0 100vmax!important;color:#fff!important}'+
 
@@ -9853,7 +9889,7 @@ soon();
 
 var css=document.createElement('style');css.textContent=
 
- '@media (min-width:761px){'+
+ '@media (min-width:760.02px){'+
 
  '.sf2-hhint5,.sf2-hhint5 *{color:rgba(255,255,255,.78)!important;opacity:1!important}'+
 
@@ -9905,7 +9941,7 @@ soon();
 
 var H='rgba(255,255,255,.8)',css=document.createElement('style');css.textContent=
 
- '@media (min-width:761px){.sf2-hb6 *::before,.sf2-hb6 *::after{color:'+H+'!important;opacity:1!important}'+
+ '@media (min-width:760.02px){.sf2-hb6 *::before,.sf2-hb6 *::after{color:'+H+'!important;opacity:1!important}'+
 
  '.sf2-hb6 svg *{stroke:currentColor}}';
 
@@ -11650,7 +11686,7 @@ function draw(){
   padding:0;margin:0;box-sizing:border-box;border:3px solid #000;background:#858585;color:#2e2e2e;cursor:pointer;
   font:700 22px/1 system-ui,sans-serif}
 .app-header .fx-plus-btn:active{transform:scale(.96)}
-@media (min-width:761px){
+@media (min-width:760.02px){
   html body .app-header.sf-hdr{gap:14px!important}
   html body .app-header .search-container{flex:1 1 auto!important;min-width:120px!important;margin-left:0!important}
   html body .app-header .search-input{width:100%!important;min-width:0!important}
@@ -11716,7 +11752,7 @@ function draw(){
 <!-- FIX24c START -->
 <style id="fix24c-style">
 /* ---------- ПК ---------- */
-@media (min-width:761px){
+@media (min-width:760.02px){
   html body .app-header.sf-hdr{gap:12px!important}
   html body .app-header.sf-hdr .search-container{flex:1 1 0!important;min-width:80px!important;max-width:420px!important;margin-left:auto!important}
   html body .app-header.sf-hdr .toggle-widget,
@@ -11796,7 +11832,7 @@ html body .app-header.sf-hdr.fx24c .profile-icon{background-size:cover!important
 .fx26-hid{display:none!important}
 html body .app-header .fx26-bar{display:flex!important;align-items:stretch;box-sizing:border-box;height:40px;min-width:0;margin:0;padding:0;
   background:#fff;border:3px solid #000;border-radius:4px;overflow:hidden;color:#111;font:600 14px/1 system-ui,sans-serif}
-@media (min-width:761px){html body .app-header .fx26-bar{flex:1 1 0;max-width:560px;min-width:260px;margin-left:auto}}
+@media (min-width:760.02px){html body .app-header .fx26-bar{flex:1 1 0;max-width:560px;min-width:260px;margin-left:auto}}
 html body .app-header.fx24c .fx26-bar{flex:0 1 auto;min-width:0;max-width:none;height:var(--fxhb,40px);margin:0}
 html body .app-header .fx26-bar :where(button){all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:100%;cursor:pointer;color:#111}
 html body .app-header .fx26-bar :where(button):active{background:#e6e6e6}
@@ -12114,7 +12150,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- FIX27-4 END -->
 <!-- MERGE386 START -->
 <style id="merge386-style">
-@media (min-width:761px){
+@media (min-width:760.02px){
   html body .app-header .fx26-loc{flex:0 0 auto;min-width:104px;max-width:200px;padding:0 12px}
 }
 </style>
@@ -12131,7 +12167,7 @@ html body .app-header .fx-vt{border:var(--vtb,3px) solid #000!important;
 html body .app-header .fx-vt:active{transform:none!important;filter:brightness(.88)}
 html body .app-header .fx-plus-btn,
 html body .app-header .fx-chat-btn{border-radius:4px!important}
-@media (min-width:761px){
+@media (min-width:760.02px){
   html body .app-header.fx-vt-on .toggle-widget{border-bottom-left-radius:0!important}
   html body .app-header .fx-vt{overflow:visible!important}
   html body .app-header .fx-vt::after{content:"";position:absolute;pointer-events:none;
@@ -12147,7 +12183,7 @@ html body .app-header .fx-chat-btn{border-radius:4px!important}
 
 <!-- COMPACT388 START -->
 <style id="compact388-style">
-@media (min-width:761px){
+@media (min-width:760.02px){
   html body .app-header .toggle-widget{display:flex!important;width:130px!important;margin-left:var(--grp-ml,0px)!important;
     min-width:0!important;box-sizing:border-box!important}
   html body .app-header .toggle-widget #btnCatalog,
@@ -12176,7 +12212,7 @@ html body .app-header [data-peek]{
 @media (hover:hover){
   html body .app-header [data-peek]:hover{background-color:#eee!important}
 }
-@media (min-width:769px){
+@media (min-width:768.02px){
   html body .app-header [data-peek]{
     background-image:linear-gradient(#000,#000)!important;
     background-repeat:no-repeat!important;
@@ -12386,7 +12422,7 @@ html body .app-header[data-scr="2"]:not([data-query]) [data-h97="box"]{
 html body .app-header[data-scr="2"]:not([data-query]) [data-h97="loc"]{
   flex:1 1 auto!important;width:100%!important;max-width:none!important;
   border-left:0!important}
-@media (min-width:769px){
+@media (min-width:768.02px){
   html body .app-header[data-scr="2"]:not([data-query]) [data-h97="box"]{
     flex:0 0 200px!important;width:200px!important;
     margin-left:auto!important;justify-self:end!important}
@@ -12512,5 +12548,404 @@ html body .app-header[data-scr="2"]:not([data-query]) [data-h97="loc"]{
 })();
 </script>
 <!-- HEAD397 END -->
+<style id="fit401">
+/* рамка завжди на висоту вікна, прокручується лише вміст */
+@media (min-width:760.02px){
+ html body{--fit-pad:0px;padding:var(--fit-pad)!important}
+ html body .browser-window.browser-window{
+  display:flex!important;flex-direction:column!important;
+  height:calc(100vh - 2*var(--fit-pad))!important;
+  height:calc(100dvh - 2*var(--fit-pad))!important;
+  min-height:0!important;max-height:none!important}
+ html body .browser-window.browser-window>*{flex-shrink:0}
+ html body .browser-window.browser-window>:is(.main-content,:has(.main-content)){
+  flex:1 1 0!important;height:auto!important;
+  min-height:0!important;max-height:none!important}
+ html body .browser-window.browser-window>:has(.main-content)>:is(.sidebar,.main-content){
+  min-height:0!important;max-height:100%!important}
+}
+@media (min-width:1180.02px) and (min-height:700px){
+ html body{--fit-pad:20px}
+}
+</style>
+<style id="radius402">
+/* спільне заокруглення навігації: 4px, лише зовнішні кути груп */
+html body{--nav-r:4px}
+html body .app-header{--grp-r:var(--nav-r)!important}
+html body .app-header .sf2-hback{border-radius:var(--nav-r)!important}
+html body .v2-menutog{border-radius:var(--nav-r) 0 0 0!important}
+html body .v2-menutog.is-off{border-radius:0 0 var(--nav-r) 0!important}
+html body .sidebar .v2-dock #findBtn{border-radius:var(--nav-r)!important}
+html body .sidebar .v2-dock #findBar.v2-split #findBtn{
+ border-radius:var(--nav-r) 0 0 var(--nav-r)!important}
+html body .sidebar .v2-dock #v2-sumbtn{
+ border-radius:0 var(--nav-r) var(--nav-r) 0!important}
+html body #contextWidget #dropdownGlobe.show{
+ border-radius:var(--nav-r) 0 var(--nav-r) var(--nav-r)!important}
+html body .v2-tabs>button{border-radius:0!important}
+
+/* однаковий колір рамок */
+html body .app-header .toggle-widget,
+html body .app-header .profile-icon{border-color:#000!important}
+
+/* однакова реакція кнопок */
+@media (hover:hover){
+ html body .app-header :is(.toggle-btn,.fx-vt,.fx-plus-btn,.fx-chat-btn):hover{
+  filter:brightness(.93)}
+}
+html body .app-header :is(.toggle-btn,.fx-vt,.fx-plus-btn,.fx-chat-btn):active{
+ transform:none!important;filter:brightness(.85)}
+</style>
+<style id="colors403">
+html body{--mode-offer:#fff;--mode-need:#fff}
+
+/* Пропозиції / Потреби */
+html body .app-header .fx-vt.fx-vt.fx-vt{
+ background-color:var(--mode-offer)!important;color:#111!important}
+html body .app-header .fx-vt.fx-vt.fx-vt[data-mode403="need"]{
+ background-color:var(--mode-need)!important}
+
+/* згортувач: як вкладки колонок */
+html body .v2-menutog.v2-menutog{
+ background-color:#777!important;color:#fff!important}
+html body .v2-menutog.v2-menutog::before,
+html body .v2-menutog.v2-menutog::after{color:#fff!important}
+html body .v2-menutog :is(svg,svg *)[stroke]:not([stroke="none"]){stroke:#fff!important}
+html body .v2-menutog :is(svg,svg *)[fill]:not([fill="none"]){fill:#fff!important}
+@media (hover:hover){
+ html body .v2-menutog.v2-menutog:hover{background-color:#8a8a8a!important}
+}
+
+/* рамка «+» і чату: як у пошуку й групи */
+html body .app-header :is(.fx-plus-btn,.fx-chat-btn){
+ border:3px solid #000!important;box-sizing:border-box!important}
+
+/* індикатор режиму: трикутник з боку іншого режиму */
+html body .app-header .fx-vt.fx-vt.fx-vt::after{
+ content:""!important;display:block!important;position:absolute!important;
+ left:auto!important;right:0!important;top:auto!important;bottom:0!important;
+ width:12px!important;height:12px!important;margin:0!important;
+ background:linear-gradient(135deg,transparent 50%,#000 50% 62%,#858585 62%)!important;
+ border-radius:0 0 2px 0!important;pointer-events:none!important}
+html body .app-header .fx-vt.fx-vt.fx-vt[data-mode403="need"]::after{
+ left:0!important;right:auto!important;
+ background:linear-gradient(225deg,transparent 50%,#000 50% 62%,#858585 62%)!important;
+ border-radius:0 0 0 2px!important}
+</style>
+<script id="mode403">
+(function(){
+  var h=document.querySelector('.app-header');
+  if(!h)return;
+  function sync(){
+    h.querySelectorAll('.fx-vt').forEach(function(v){
+      var m=v.textContent.indexOf('Потреби')>=0?'need':'offer';
+      if(v.getAttribute('data-mode403')!==m)v.setAttribute('data-mode403',m);
+    });
+  }
+  new MutationObserver(sync).observe(h,{childList:true,subtree:true,characterData:true});
+  sync();
+})();
+</script>
+<style id="arrow405">
+/* згортувач: лише стрілка, без фону й рамки */
+html body .v2-menutog.v2-menutog.v2-menutog{
+ background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15V8a2 2 0 0 1 2-2h7M6.6 6.6L18 18'/%3E%3C/svg%3E") center/26px 26px no-repeat!important;
+ border-color:transparent!important;box-shadow:none!important;
+ color:transparent!important;font-size:0!important}
+html body .v2-menutog.v2-menutog.v2-menutog.is-off{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 9v7a2 2 0 0 1-2 2H9M17.4 17.4L6 6'/%3E%3C/svg%3E")!important}
+html body .v2-menutog.v2-menutog.v2-menutog>*{display:none!important}
+html body .v2-menutog.v2-menutog.v2-menutog::before,
+html body .v2-menutog.v2-menutog.v2-menutog::after{content:none!important}
+@media (hover:hover){
+ html body .v2-menutog.v2-menutog.v2-menutog:hover{
+  background-color:rgba(255,255,255,.12)!important}
+ html body .v2-menutog.v2-menutog.v2-menutog.is-off:hover{
+  background-color:rgba(0,0,0,.08)!important}
+}
+</style>
+<script id="tip405">
+/* «Буде згодом» не показувати від перемикача Пропозиції / Потреби */
+(function(){
+  var fromSwitch=false;
+  function note(e){
+    if(!e.isTrusted)return;
+    fromSwitch=!!(e.target.closest&&e.target.closest('.fx-vt'));
+  }
+  window.addEventListener('pointerdown',note,true);
+  window.addEventListener('click',note,true);
+  new MutationObserver(function(list){
+    if(!fromSwitch)return;
+    list.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if(n.nodeType===1&&n.matches('.sf-soon-tip,.soon-tip'))n.remove();
+      });
+    });
+  }).observe(document.body,{childList:true});
+})();
+</script>
+<style id="vert412">
+/* Пропозиції / Потреби: дві кнопки одна під одною */
+html body .app-header{--m-gap:6px;--m-h:59px;--m-fs:13px}
+@media (max-width:760px){html body .app-header{--m-gap:4px;--m-h:55px;--m-fs:12px}}
+
+html body .app-header.fx-vt-on .toggle-widget{border-radius:var(--grp-r)!important}
+
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt{
+ min-height:var(--m-h)!important;
+ margin-top:calc(var(--vtb,3px) + var(--m-gap))!important;
+ padding:0!important;overflow:hidden!important;
+ background:#000!important;border-radius:var(--grp-r)!important;
+ filter:none!important}
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt>span{display:none!important}
+
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt::before,
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt::after{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ position:absolute!important;left:0!important;right:0!important;
+ width:auto!important;height:calc((100% - 3px)/2)!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ transform:none!important;pointer-events:none!important;
+ font:700 var(--m-fs)/1 system-ui,sans-serif!important}
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt::before{
+ content:"Пропозиції"!important;top:0!important;bottom:auto!important;
+ background:#fff!important;color:#000!important}
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt::after{
+ content:"Потреби"!important;top:auto!important;bottom:0!important;
+ background:var(--off-bg)!important;color:var(--off-fg)!important}
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt[data-mode403="need"]::before{background:var(--off-bg)!important;color:var(--off-fg)!important}
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt[data-mode403="need"]::after{background:#fff!important;color:#000!important}
+</style>
+<style id="vert414">
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt:active{
+ filter:brightness(.85)!important}
+
+/* телефон: нижчі рядки, блок ближче до верхнього перемикача */
+@media (max-width:760px){
+ html body .app-header{--m-gap:3px;--m-h:45px;--m-fs:12px}
+ html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt{
+  height:var(--m-h)!important}
+}
+</style>
+<style id="line415">
+/* тонка лінія між Пропозиції / Потреби */
+html body .app-header{--m-line:1px;--m-h:57px}
+@media (max-width:760px){html body .app-header{--m-h:43px}}
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt{height:var(--m-h)!important}
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt::before,
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt::after{height:calc((100% - var(--m-line))/2)!important}
+</style>
+<style id="line416">
+html body .app-header{
+ --off-bg:#b0b0b0;--off-fg:#111;
+ --m-line:2px;--m-h:60px}
+@media (max-width:760px){html body .app-header{--m-h:46px}}
+
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt{
+ border-width:3px!important}
+
+html body .app-header .toggle-widget .toggle-divider,
+html body .app-header .fx26-bar .fx26-sep{
+ flex:0 0 var(--m-line)!important;
+ width:var(--m-line)!important;min-width:0!important}
+
+html body .app-header .toggle-widget .toggle-btn span,
+html body .app-header .fx26-bar .fx26-loc,
+html body .app-header .fx26-bar .fx26-loc span{
+ font-family:system-ui,sans-serif!important}
+
+</style>
+<style id="head417">
+html body [data-th417][data-th417][data-th417]{
+ background-color:#b0b0b0!important;background-image:none!important}
+</style>
+<script id="head417-js">
+(function(){
+ var names=['ЛЮДИ','КОМПАНІЇ','ЗАХОДИ','МАТЕРІАЛЬНЕ','ВІРТУАЛЬНЕ','КОНЦЕПЦІЇ'];
+ var queued=false,obs;
+ function bg(el){
+  var s=getComputedStyle(el);
+  return s.backgroundColor+' '+s.backgroundImage;
+ }
+ function gray(v){
+  var m=v.match(/rgb\((\d+), (\d+), (\d+)\)/);
+  return !!m&&m[1]===m[2]&&m[2]===m[3]&&+m[1]>=180&&+m[1]<=215;
+ }
+ function check(el){
+  var old=el.style.getPropertyValue('transition');
+  var pr=el.style.getPropertyPriority('transition');
+  el.style.setProperty('transition','none','important');
+  el.removeAttribute('data-th417');
+  var yes=gray(bg(el));
+  if(yes)el.setAttribute('data-th417','');
+  bg(el);
+  if(old)el.style.setProperty('transition',old,pr);
+  else el.style.removeProperty('transition');
+  return yes;
+ }
+ function run(){
+  queued=false;
+  [].forEach.call(document.querySelectorAll('[data-th417]'),check);
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,cells=[];
+  while(n=w.nextNode()){
+   var x=n.data.replace(/[\s\u00ad\u200b]/g,'').toUpperCase();
+   if(names.indexOf(x)<0)continue;
+   var e=n.parentElement;
+   for(var i=0;e&&e!==document.body&&i<5;i++,e=e.parentElement){
+    if(e.hasAttribute('data-th417')){cells.push(e);break}
+    var v=bg(e);
+    if(v!=='rgba(0, 0, 0, 0) none'){
+     if(gray(v)&&check(e))cells.push(e);
+     break;
+    }
+   }
+  }
+  cells.forEach(function(c){
+   [].forEach.call(c.parentElement.children,function(s){
+    if(s.tagName===c.tagName&&!s.hasAttribute('data-th417')&&gray(bg(s)))check(s);
+   });
+  });
+  obs.takeRecords();
+ }
+ function plan(){if(!queued){queued=true;requestAnimationFrame(run)}}
+ obs=new MutationObserver(plan);
+ obs.observe(document.body,{subtree:true,childList:true,
+  attributes:true,attributeFilter:['class','style']});
+ addEventListener('resize',plan);
+ addEventListener('load',plan);
+ plan();
+})();
+</script>
+<style id="soon418">
+html body .app-header{--soon-bg:#444444;--soon-fg:#b8b8b8}
+
+html body .app-header.app-header.app-header :is(.fx-plus-btn,.fx-chat-btn),
+html body .app-header.app-header .toggle-widget #btnFavorites.toggle-btn:not(.active),
+html body .app-header.app-header.app-header .fx26-bar[data-idle],
+html body .app-header.app-header.app-header .fx26-bar .fx26-loc[data-idle]{
+ background:var(--soon-bg)!important;color:var(--soon-fg)!important}
+
+html body .app-header.app-header .toggle-widget #btnFavorites.toggle-btn:not(.active) span,
+html body .app-header.app-header.app-header .fx26-bar .fx26-loc[data-idle]::after,
+html body .app-header.app-header.app-header .fx26-bar[data-idle] .fx26-in{
+ color:var(--soon-fg)!important}
+
+html body .app-header.app-header.app-header .fx26-bar[data-idle] .fx26-in::placeholder{
+ color:var(--soon-fg)!important;opacity:1!important}
+
+html body .app-header.app-header .toggle-widget #btnFavorites.toggle-btn:not(.active) :is(svg,svg *){
+ color:var(--soon-fg)!important;fill:currentColor!important}
+</style>
+<style id="switch419">
+@media (min-width:760.02px){
+ html body .app-header{--m-h:52px}
+ html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt.fx-vt{
+  height:52px!important;
+  margin-top:calc(var(--vtb,3px) + 11px)!important}
+}
+
+html body .app-header.app-header.app-header .fx26-bar[data-idle] .fx26-go{
+ filter:grayscale(1) contrast(.5) brightness(1.3)!important}
+
+html body .app-header.app-header.app-header .profile-icon{
+ background:var(--soon-bg)!important;
+ filter:none!important;opacity:1!important}
+html body .app-header.app-header.app-header .profile-icon::before,
+html body .app-header.app-header.app-header .profile-icon::after{
+ background:#808080!important;
+ filter:none!important;opacity:1!important}
+</style>
+<style id="gap421">
+html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt.fx-vt{
+ translate:0 2px!important}
+@media (min-width:760.02px){
+ html body .app-header .fx-vt.fx-vt.fx-vt.fx-vt.fx-vt.fx-vt{
+  translate:0 -4px!important}
+}
+</style>
+<style id="size422">
+html body .app-header.app-header.app-header:not(.fx24c) :is(.sf2-hback,.fx-plus-btn,.fx-chat-btn,.profile-icon){
+ box-sizing:border-box!important;
+ flex:0 0 40px!important;
+ width:40px!important;min-width:40px!important;max-width:40px!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important}
+</style>
+<style id="swipe423">
+html body .main-content[data-sw] .v2-colv{overflow-x:hidden!important}
+html body .main-content[data-sw] .v2-colv>*,
+html body .main-content[data-sw]>.column.v2-cur>*{
+ transform:translateX(var(--swx,0px))!important;transition:none!important}
+</style>
+<style id="head425">
+/* ліва колонка: місце для стрілки й кнопки "Показати" */
+@media (min-width:900px){
+ html body .app-body:not(.results-open) .sidebar{
+  min-width:192px!important;flex-shrink:0!important}
+}
+/* назви колонок у вузьких вікнах */
+@media (min-width:760.02px) and (max-width:1180px){
+ html body .app-body:not(.results-open) .main-content>.column .col-header{
+  font-size:11px!important;letter-spacing:.02em!important;
+  padding-left:3px!important;padding-right:3px!important}
+}
+@media (min-width:760.02px) and (max-width:899.98px){
+ html body .app-body:not(.results-open) .main-content>.column .col-header{
+  font-size:10px!important;letter-spacing:0!important}
+}
+</style>
+<style id="mini426">
+@media (min-width:481px) and (max-width:760px){
+ html body .app-body:not(.results-open) .sidebar{
+  width:150px!important;min-width:150px!important;max-width:150px!important;
+  flex:0 0 150px!important}
+}
+@media (min-width:760.02px) and (max-width:899.98px){
+ html body .app-body:not(.results-open) .sidebar{
+  min-width:176px!important;flex-shrink:0!important}
+}
+</style>
+<style id="mini429">
+/* телефонний режим на широкому екрані */
+@media (min-width:481px) and (max-width:760px){
+ html body .app-header.app-header:not(.fx26-open) .toggle-widget{
+  width:104px!important}
+ html body .app-header.app-header:not(.fx26-open) .toggle-widget #btnCatalog,
+ html body .app-header.app-header:not(.fx26-open) .toggle-widget #btnFavorites{
+  flex:1 1 0!important;width:auto!important;min-width:0!important}
+ html body .app-body:not(.results-open) .v2-tabs{
+  left:var(--tabs429,150px)!important}
+}
+/* шість однакових назв без гортання */
+@media (min-width:730px) and (max-width:760px){
+ html body .app-body:not(.results-open) .v2-tabs button{
+  flex:1 1 0!important;font-size:11px!important;
+  letter-spacing:0!important;padding:0 2px!important}
+ html body .v2-efade.v2-efade-r{display:none!important}
+}
+/* планшетний режим */
+@media (min-width:760.02px) and (max-width:899.98px){
+ html body .app-header.app-header .toggle-widget{width:108px!important}
+ html body .app-body:not(.results-open) .main-content>.column .col-header{
+  font-size:9.5px!important;letter-spacing:0!important;
+  padding-left:2px!important;padding-right:2px!important}
+}
+</style>
+<script>
+/* смуга назв завжди починається там, де починається вміст */
+(function(){
+ var app=document.querySelector('.app-body');
+ var main=app&&app.querySelector('.main-content');
+ if(!main)return;
+ function fit(){
+  var m=main.getBoundingClientRect();
+  if(m.width)document.documentElement.style.setProperty(
+   '--tabs429',(m.left-app.getBoundingClientRect().left)+'px');
+ }
+ fit();
+ window.addEventListener('load',fit);
+ window.addEventListener('resize',fit);
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(main);
+})();
+</script>
 </body>
 </html>
