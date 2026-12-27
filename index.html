@@ -5581,7 +5581,7 @@ function drawFC(){
 
  var b=S.key&&BTN[S.key],ab=q('.app-body'),sl=q('.sidebar .spheres-list'),h='';
 
-  if(b&&MC&&sl&&ab&&!fcBusy&&!ab.classList.contains('results-open')){
+  if(!(window.fc431&&window.fc431.use())&&b&&MC&&sl&&ab&&!fcBusy&&!ab.classList.contains('results-open')){
 
   var r=b.getBoundingClientRect(),t=MC.getBoundingClientRect(),v=sl.getBoundingClientRect();
 
@@ -5611,7 +5611,7 @@ function drawFC(){
 
   }}
 
- document.body.classList.toggle('v2-fcon',!!h);
+ document.body.classList.toggle('v2-fcon',!!h||!!(window.fc431&&window.fc431.on));
 
  if(h!==fcLast){fcLast=h;fcL.innerHTML=h}}
 
@@ -8974,22 +8974,21 @@ console.log('[v2 page2] готово · фільтри: '+(SF.facets?'довід
 })();
 
 /* ==== тінь фільтрів: початок ==== */
-;/* тінь під панеллю «Фільтри / Рейтинг» (сторінка 2, лише телефон): м'яка смужка на всю ширину стрічки,
-   поверх карток, натискам не заважає; ховається, коли панель закрита або прокручена під шапку.
+;/* 432: тінь під панеллю «Фільтри / Рейтинг» (сторінка 2, лише телефон) - частина самої панелі,
+   тому під час гортання її рухає браузер, а не скрипт.
    H - висота тіні (px), A - темність біля самої панелі (0..1) */
 (function(){
 var H=14,A=0.28;
 function c(k){return 'rgba(15,23,42,'+(A*k).toFixed(3)+')'}
 var S=document.createElement('div');
-S.style.cssText='position:fixed;left:0;top:0;width:0;height:'+H+'px;z-index:59;pointer-events:none;display:none;'+
-  'background:linear-gradient(to bottom,'+c(1)+' 0,'+c(.45)+' 30%,'+c(.15)+' 65%,'+c(0)+' 100%)';
-document.body.appendChild(S);
-
-/* змінюємо стиль лише коли щось справді змінилось (інакше - зациклення й гальмування) */
-var last='';
-function set(v){if(v===last)return;last=v;
-  if(!v){S.style.display='none';return}
-  var a=v.split('|');S.style.left=a[0]+'px';S.style.top=a[1]+'px';S.style.width=a[2]+'px';S.style.display='block'}
+S.setAttribute('aria-hidden','true');
+function css(k,v){S.style.setProperty(k,v,'important')}
+[['position','absolute'],['display','block'],['right','auto'],['bottom','auto'],
+ ['height',H+'px'],['min-width','0'],['max-width','none'],['min-height','0'],['max-height','none'],
+ ['margin','0'],['padding','0'],['border','0'],['border-radius','0'],['box-shadow','none'],
+ ['transform','none'],['z-index','1'],['pointer-events','none'],
+ ['background','linear-gradient(to bottom,'+c(1)+' 0,'+c(.45)+' 30%,'+c(.15)+' 65%,'+c(0)+' 100%)']
+].forEach(function(x){css(x[0],x[1])});
 
 function vis(el){return !!el&&el.offsetWidth>0&&el.getClientRects().length>0}
 var cache=null;
@@ -9018,26 +9017,29 @@ function box(el){
     p=p.parentElement}
   return [0,document.documentElement.clientWidth]}
 
-var raf=0;
+var raf=0,last='';
 function upd(){raf=0;
-  if(!document.body.classList.contains('v2-mob'))return set('');
-  var b=bar();if(!b)return set('');
-  var r=b.getBoundingClientRect();
-  if(r.bottom<0||r.bottom>innerHeight-H)return set('');
-  var e=document.elementFromPoint(r.left+r.width/2,r.bottom-2);
-  if(!e||!b.contains(e))return set('');
-  var x=box(b);
-  set(Math.round(x[0])+'|'+Math.round(r.bottom)+'|'+Math.round(x[1]))}
+  var b=document.body.classList.contains('v2-mob')?bar():null;
+  if(!b){if(S.parentNode)S.parentNode.removeChild(S);return}
+  var cs=getComputedStyle(b),x=box(b),
+      left=Math.round((x[0]-b.getBoundingClientRect().left-b.clientLeft)*10)/10,
+      v=[left,x[1],cs.borderBottomWidth].join('|');
+  if(cs.position==='static')b.style.position='relative';
+  if(cs.overflowX!=='visible'||cs.overflowY!=='visible')b.style.setProperty('overflow','visible','important');
+  if(v!==last){last=v;
+    css('left',left+'px');css('width',x[1]+'px');
+    css('top','calc(100% + '+cs.borderBottomWidth+')')}
+  if(S.parentNode!==b)b.appendChild(S)}
 function soon(){if(!raf)raf=requestAnimationFrame(upd)}
 
-window.addEventListener('scroll',soon,{capture:true,passive:true});
 window.addEventListener('resize',soon);
 document.addEventListener('transitionend',soon,true);
 document.addEventListener('click',function(){setTimeout(soon,0);setTimeout(soon,350)},true);
+/* після фільтрування панель створюється заново - тінь повертається до неї */
 new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:['class']});
 soon();
-console.log('[v2 тінь фільтрів] готово · H='+H+' A='+A+' · лише телефон');
+console.log('[432] тінь фільтрів рухається разом із панеллю');
 })();
 /* ==== тінь фільтрів: кінець ==== */
 
@@ -12945,6 +12947,167 @@ html body .main-content[data-sw]>.column.v2-cur>*{
  window.addEventListener('load',fit);
  window.addEventListener('resize',fit);
  if(window.ResizeObserver)new ResizeObserver(fit).observe(main);
+})();
+</script>
+<style id="page430">
+html body{min-height:100dvh!important}
+@media (max-width:760px){
+ html,html body{
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  overflow:hidden!important;overscroll-behavior:none!important}
+ html body .sidebar,html body .spheres-list{
+  overscroll-behavior-y:contain!important}
+}
+</style>
+<style id="ramka431">
+#fc431{position:fixed;display:none;overflow:hidden;pointer-events:none}
+#fc431>div{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+#fc431 .fc431-b{position:absolute;background:#000}
+@media (max-width:760px){
+ html body .sidebar .spheres-list{overscroll-behavior-y:none!important}
+}
+</style>
+<script>
+(function(){
+ var SF=window.SF,B=document.body;
+ function q(s){return document.querySelector(s)}
+ var list=q('.sidebar .spheres-list'),MC=q('.main-content'),ab=q('.app-body');
+ if(!SF||!SF.state||!list||!MC||!ab)return;
+ if(typeof window.ScrollTimeline!=='function'){
+  console.warn('[431] браузер не вміє ScrollTimeline, рамка працює по-старому');return}
+
+ var clip=document.createElement('div'),mv=document.createElement('div'),bars=[];
+ clip.id='fc431';clip.appendChild(mv);
+ for(var i=0;i<4;i++){
+  var e=document.createElement('div');e.className='fc431-b';mv.appendChild(e);bars.push(e)}
+ B.appendChild(clip);
+
+ var tl=new ScrollTimeline({source:list,axis:'y'}),
+     anim=null,animMax=0,last='',lastY=null,btn=null,btnKey=null;
+ var api=window.fc431={on:false,use:function(){return B.classList.contains('v2-mob')}};
+
+ function find(k){
+  if(btn&&btnKey===k&&btn.isConnected)return btn;
+  btn=null;btnKey=k;lastY=null;
+  var a=document.querySelectorAll('.sidebar [data-key]');
+  for(var i=0;i<a.length;i++)if(a[i].getAttribute('data-key')===k){btn=a[i];break}
+  return btn}
+
+ function frame(t){
+  var l=[q('.main-content .v2-feed'),q('.main-content .v2-colv')];
+  for(var i=0;i<l.length;i++){
+   if(!l[i])continue;
+   var cs=getComputedStyle(l[i]);
+   if(cs.display==='none')continue;
+   var w=parseFloat(cs.borderLeftWidth)||0;
+   if(w>0)return {left:l[i].getBoundingClientRect().left,w:w}}
+  return {left:t.left,w:5}}
+
+ function put(e,x,y,w,h){
+  var s=e.style;
+  s.left=x+'px';s.top=y+'px';s.width=Math.max(0,w)+'px';s.height=Math.max(0,h)+'px'}
+
+ function off(){
+  if(!api.on)return;
+  api.on=false;last='';clip.style.display='none';B.classList.remove('v2-fcon')}
+
+ function move(max){
+  mv.style.transform='translateY('+(-list.scrollTop)+'px)';
+  if(max===animMax)return;
+  animMax=max;
+  if(!max){if(anim)anim.cancel();anim=null;return}
+  var kf={transform:['translateY(0px)','translateY('+(-max)+'px)']};
+  if(anim)anim.effect.setKeyframes(kf);
+  else anim=mv.animate(kf,{timeline:tl,fill:'both'})}
+
+ function draw(){
+  var k=SF.state.key,
+      b=api.use()&&k&&!ab.classList.contains('results-open')?find(k):null;
+  if(!b)return off();
+  var r=b.getBoundingClientRect(),v=list.getBoundingClientRect(),t=MC.getBoundingClientRect();
+  if(!(r.width>0&&r.height>0&&v.height>0&&t.left>=r.right-1))return off();
+
+  var d=window.devicePixelRatio||1,p=1/d;
+  function snap(x){return Math.round(x*d)/d}
+  var fr=frame(t),L=Math.max(1,Math.round(fr.w*d))/d,
+      X=snap(v.left),Y=snap(v.top),W=snap(fr.left)+L-X,H=snap(v.bottom)-Y,
+      x0=snap(r.left)-X,x1=snap(r.right)-X,
+      y=r.top-Y+list.scrollTop,
+      max=Math.max(0,list.scrollHeight-list.clientHeight);
+  if(lastY!==null&&Math.abs(y-lastY)<0.4)y=lastY;else lastY=y;
+  var y0=snap(y),h=snap(r.height),y1=y0+h,
+      bg=getComputedStyle(b).backgroundColor,
+      fl=b.classList.contains('sub-btn')&&!b.classList.contains('sub-btn-grey')
+         ?'brightness(0.96)':'none',
+      key=[X,Y,W,H,x0,x1,y0,h,L,p,max,bg,fl].join('|');
+
+  if(!api.on){
+   api.on=true;
+   var tf=document.getElementById('v2-tf');
+   clip.style.zIndex=Math.max(5,(tf&&parseInt(getComputedStyle(tf).zIndex,10))||5);
+   clip.style.display='block';B.classList.add('v2-fcon')}
+  if(key===last)return;   /* під час гортання тут нічого не змінюється */
+  last=key;
+
+  put(clip,X,Y,W,H);
+  put(bars[0],x1-1,y0,W-x1+1,h);          /* заливка до білої області */
+  bars[0].style.background=bg;bars[0].style.filter=fl;
+  put(bars[1],x0,y0-p,W-x0,L+p);          /* верх */
+  put(bars[2],x0,y1-L,W-x0,L+p);          /* низ */
+  put(bars[3],x0,y0-p,L,h+2*p);           /* ліва сторона */
+  move(max)}
+
+ if(SF.hooks)SF.hooks.push(draw);
+ (function loop(){draw();requestAnimationFrame(loop)})();
+ console.log('[431] рамка рухається разом із колонкою');
+})();
+</script>
+<style id="strilka433">
+/* текстовий символ лишається (тримає розмір кнопки), але його не видно */
+html body .bk433{-webkit-text-fill-color:transparent!important}
+html body .bk433>svg.bk433-i{
+ position:absolute!important;inset:0!important;margin:auto!important;
+ display:block!important;transform:none!important;pointer-events:none!important}
+</style>
+<script>
+(function(){
+ var SEL='[data-fclose],.sf2-sheet button,.sf2-fp button',
+     SVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+      'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+
+ function isArrow(b){
+  var s=b.textContent.replace(/[\s\uFE0E\uFE0F]/g,'');
+  if(s)return s==='\u2190';
+  return ['::before','::after'].some(function(p){
+   return getComputedStyle(b,p).content.indexOf('\u2190')>=0})}
+
+ /* копія іконки з шапки разом із її справжніми розмірами й товщиною */
+ function icon(){
+  var o=document.querySelector('.app-header .sf2-hback svg'),n;
+  if(o)n=o.cloneNode(true);
+  else{var d=document.createElement('div');d.innerHTML=SVG;n=d.firstChild}
+  n.setAttribute('class','bk433-i');n.setAttribute('aria-hidden','true');
+  var cs=o?getComputedStyle(o):null;
+  function put(k,def){
+   var v=cs?cs.getPropertyValue(k):'';
+   n.style.setProperty(k,parseFloat(v)>0?v:def,'important')}
+  put('width','22px');put('height','22px');put('stroke-width','2.4px');
+  return n}
+
+ function run(){
+  var a=document.querySelectorAll(SEL);
+  for(var i=0;i<a.length;i++){
+   var b=a[i];
+   if(b.querySelector('svg')||!isArrow(b))continue;
+   if(getComputedStyle(b).position==='static')b.style.setProperty('position','relative','important');
+   b.classList.add('bk433');
+   b.appendChild(icon())}}
+
+ run();
+ /* меню фільтрів створюється заново після кожного вибору */
+ new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+ console.log('[433] стрілка у фільтрах як у шапці');
 })();
 </script>
 </body>
